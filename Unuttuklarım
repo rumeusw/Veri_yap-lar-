@@ -1,0 +1,12 @@
+//SiNGLY LİNKED LİST İCİN:
+void freeList(struct Node *head){
+	struct Node* current = head;
+
+    while(current!= NULL){
+        struct Node* temp = current;
+        current = current->next;  //EĞER ONCE FREE YAPARSAN CURRENT DE TEMPE BAGLI OLDUGUNDAN CURRENT DE GİDER, 
+        free(temp);                 //ONCE CURRENTİ İLERLET Kİ TEMP SİLİNDİGİNDE ZATEN USTUNDEN GECMİS OLSUN.
+    }
+}
+
+Singly linked list için append, insertatposition kısımlarında "struct Node** head" iki pointer kullanılır, kalanlarda tek.
